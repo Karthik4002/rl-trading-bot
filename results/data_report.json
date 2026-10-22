@@ -1,0 +1,50 @@
+{
+  "SPY": {
+    "rows_raw": 4024,
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "rows_with_nan_ohlc": 0,
+    "nonpositive_prices": 0,
+    "zero_volume_days": 0,
+    "gaps_over_4_calendar_days": [
+      {
+        "before": "2012-10-31",
+        "gap_days": 5
+      }
+    ],
+    "moves_over_20pct": [],
+    "rows_clean": 4024,
+    "first_date": "2010-01-04",
+    "last_date": "2025-12-31",
+    "split_rows": {
+      "train": 2769,
+      "val": 503,
+      "test": 752
+    },
+    "synthetic": false
+  },
+  "AAPL": {
+    "rows_raw": 4024,
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "rows_with_nan_ohlc": 0,
+    "nonpositive_prices": 0,
+    "zero_volume_days": 0,
+    "gaps_over_4_calendar_days": [
+      {
+        "before": "2012-10-31",
+        "gap_days": 5
+      }
+    ],
+    "moves_over_20pct": [],
+    "rows_clean": 4024,
+    "first_date": "2010-01-04",
+    "last_date": "2025-12-31",
+    "split_rows": {
+      "train": 2769,
+      "val": 503,
+      "test": 752
+    },
+    "synthetic": false
+  }
+}
