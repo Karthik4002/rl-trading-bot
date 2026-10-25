@@ -61,6 +61,7 @@ def main():
         ax.set_ylabel("Growth of $1")
         ax.legend(fontsize=8)
         ax.grid(alpha=0.3)
+        ax.tick_params(axis="x", rotation=30)
     fig.tight_layout()
     fig.savefig(os.path.join(config.RESULTS_ROOT, "baseline_equity_test.png"), dpi=150)
 
