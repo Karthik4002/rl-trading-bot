@@ -92,6 +92,24 @@ def test_observation_has_the_expected_size():
     assert obs.shape == (5 * 10 + 1,)
 
 
+def test_trade_penalty_changes_the_reward_but_not_the_true_return():
+    df = make_df()
+    rewards_a, info_a = run(TradingEnv(df, window=1, trade_penalty=0.0), [1, 0] * 100)
+    rewards_b, info_b = run(TradingEnv(df, window=1, trade_penalty=0.01), [1, 0] * 100)
+    assert np.allclose(rewards_a - rewards_b, 0.01)       # every step flips, so every step pays the penalty
+    assert abs(info_a["equity"] - info_b["equity"]) < 1e-12  # the true result is the same
+
+
+def test_every_strategy_is_judged_on_the_same_days():
+    from src.evaluate import run_policy
+    df = make_df()
+    net_long, _ = run_policy(df, lambda obs, date: 1)
+    net_flat, _ = run_policy(df, lambda obs, date: 0)
+    assert net_long.index.equals(net_flat.index)
+    assert net_long.index[0] == df.index[5]
+    assert net_long.index[-1] == df.index[-1]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

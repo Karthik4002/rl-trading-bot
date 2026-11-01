@@ -29,8 +29,11 @@ def load_split(ticker, split):
 
 
 class TradingEnv(gym.Env):
-    def __init__(self, df, cost=config.COST, window=5):
+    def __init__(self, df, cost=config.COST, window=5, trade_penalty=0.0):
         super().__init__()
+        # trade_penalty is an extra charge on the TRAINING reward only. It teaches the agent
+        # not to trade too often. It never changes the true return (equity) that we report.
+        self.trade_penalty = trade_penalty
         self.features = df[FEATURE_COLUMNS].to_numpy(dtype=np.float32)
         self.close = df["Close"].to_numpy(dtype=np.float64)
         self.cost = cost
@@ -62,12 +65,13 @@ class TradingEnv(gym.Env):
 
         # The position earns the price change from today's close to tomorrow's close
         price_change = self.close[self.t + 1] / self.close[self.t] - 1.0
-        reward = new_position * price_change - trade_cost
+        net_return = new_position * price_change - trade_cost            # the TRUE return after cost
+        reward = net_return - self.trade_penalty * abs(new_position - self.position)  # what the agent learns from
 
-        self.equity *= 1.0 + reward
+        self.equity *= 1.0 + net_return
         self.position = new_position
         self.t += 1
 
         terminated = self.t >= len(self.close) - 1  # reached the last day
-        info = {"equity": self.equity, "position": self.position, "net_return": reward}
+        info = {"equity": self.equity, "position": self.position, "net_return": net_return}
         return self._get_obs(), reward, terminated, False, info

@@ -29,5 +29,7 @@ RL_SEEDS = [0, 1, 2, 3, 4]
 # --- Paths (override with env vars, e.g. to test on synthetic data) ---
 DATA_ROOT = os.environ.get("RL_DATA_ROOT", "data")
 RESULTS_ROOT = os.environ.get("RL_RESULTS_ROOT", "results")
+MODELS_ROOT = os.environ.get("RL_MODELS_ROOT", "models")
+CURVES_DIR = os.path.join(RESULTS_ROOT, "curves")
 RAW_DIR = os.path.join(DATA_ROOT, "raw")
 PROCESSED_DIR = os.path.join(DATA_ROOT, "processed")
