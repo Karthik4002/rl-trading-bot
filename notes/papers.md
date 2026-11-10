@@ -43,4 +43,8 @@
 
 ## 6. Mnih et al. (2015), Human-level control through deep reinforcement learning
 - Citation: Mnih, V., Kavukcuoglu, K., Silver, D., et al. (2015). Human-level control through deep reinforcement learning. Nature, 518(7540), 529-533.
-- Problem: Can one RL
+- Problem: Can one RL  agent learn many different tasks directly from raw inputs (screen pixels)?
+- Method: Deep Q-Network (DQN): a neural network that estimates Q-values, trained with "experience replay" and a separate "target network" for stability.
+- Data: 49 Atari 2600 games.
+- Main result: Reached human-level play on many games with the same network and settings.
+- What I use / how my project is different: DQN started modern deep RL. It is a value-based method; I use policy-based methods (PPO, A2C). My action space is also small and discrete (0 or 1), similar to DQN's setting.
