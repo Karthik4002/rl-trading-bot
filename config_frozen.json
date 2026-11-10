@@ -1,0 +1,16 @@
+{
+  "algo": "ppo",
+  "ticker": "SPY",
+  "steps": 100000,
+  "trade_penalty": 0.001,
+  "window": 5,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cost": 0.001,
+  "frozen_on": "2026-11-10"
+}
