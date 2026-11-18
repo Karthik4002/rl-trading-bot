@@ -1,7 +1,6 @@
 # Walk-forward evaluation design
 
-Written on 2026-11-15, before running any walk-forward experiment. Suggested by Dr. Dong (email of 2026-11-13).
-This design will not be changed after seeing results.
+Fold design written on 11/15/26, before running any walk-forward experiment. It will not be changed after seeing results.
 
 ## Folds
 | Fold | Train | Validate | Test |
