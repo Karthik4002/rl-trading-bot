@@ -3,7 +3,7 @@ import os
 
 # --- Scope ---
 TICKERS = ["SPY", "AAPL"]
-START = "2010-01-01"
+START = os.environ.get("RL_START", "2010-01-01")
 END = "2026-01-01"  # yfinance end date is exclusive, so this covers all of 2025
 
 # --- Chronological split (inclusive date ranges, no shuffling) ---

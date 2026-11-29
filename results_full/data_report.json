@@ -1,0 +1,99 @@
+{
+  "SPY": {
+    "rows_raw": 8288,
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "rows_with_nan_ohlc": 0,
+    "nonpositive_prices": 0,
+    "zero_volume_days": 0,
+    "gaps_over_4_calendar_days": [
+      {
+        "before": "2001-09-17",
+        "gap_days": 7
+      },
+      {
+        "before": "2007-01-03",
+        "gap_days": 5
+      },
+      {
+        "before": "2012-10-31",
+        "gap_days": 5
+      }
+    ],
+    "moves_over_20pct": [],
+    "rows_clean": 8288,
+    "first_date": "1993-01-29",
+    "last_date": "2025-12-31",
+    "split_rows": {
+      "train": 2769,
+      "val": 503,
+      "test": 752
+    },
+    "synthetic": false
+  },
+  "AAPL": {
+    "rows_raw": 11355,
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "rows_with_nan_ohlc": 0,
+    "nonpositive_prices": 0,
+    "zero_volume_days": 1,
+    "gaps_over_4_calendar_days": [
+      {
+        "before": "2001-09-17",
+        "gap_days": 7
+      },
+      {
+        "before": "2007-01-03",
+        "gap_days": 5
+      },
+      {
+        "before": "2012-10-31",
+        "gap_days": 5
+      }
+    ],
+    "moves_over_20pct": [
+      {
+        "date": "1983-09-23",
+        "return": -0.2538
+      },
+      {
+        "date": "1987-10-19",
+        "return": -0.2435
+      },
+      {
+        "date": "1987-10-26",
+        "return": -0.2113
+      },
+      {
+        "date": "1993-07-16",
+        "return": -0.2308
+      },
+      {
+        "date": "1996-07-18",
+        "return": 0.237
+      },
+      {
+        "date": "1997-08-06",
+        "return": 0.3323
+      },
+      {
+        "date": "1998-01-02",
+        "return": 0.2381
+      },
+      {
+        "date": "2000-09-29",
+        "return": -0.5187
+      }
+    ],
+    "rows_clean": 11355,
+    "first_date": "1980-12-12",
+    "last_date": "2025-12-31",
+    "split_rows": {
+      "train": 2769,
+      "val": 503,
+      "test": 752
+    },
+    "synthetic": false
+  }
+}
