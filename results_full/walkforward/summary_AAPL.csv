@@ -1,0 +1,5 @@
+rl,baseline,folds,rl_wins_return,mean_return_difference,wilcoxon_p_return,rl_wins_sharpe
+a2c,buy_and_hold,8,2,-0.12365479712971722,0.0546875,2
+a2c,sma_50_200,8,6,0.0466647415471369,0.3828125,6
+ppo,buy_and_hold,8,3,-0.08305607600639656,0.546875,3
+ppo,sma_50_200,8,6,0.08726346267045756,0.25,6
