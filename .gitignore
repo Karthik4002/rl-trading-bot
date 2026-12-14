@@ -1,4 +1,5 @@
 data/
 .venv/
 __pycache__/
-data_full/
+data_full/models/
+models_full/
